@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0a080c">
+<title>Truth or Drink – 21+ Party Edition | PaperAndIdeaLab</title>
+<style>
+:root{
+  --bg:#0a080c; --gold:#d4af37; --gold-hi:#fcf6ba; --gold-lo:#aa771c; --face:#141118; --ink:#f7f1de;
+  --foil:linear-gradient(135deg,#bf953f,#fcf6ba,#b38728,#fbf5b7,#aa771c);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 38%,rgba(212,175,55,.16),transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 110%,rgba(170,119,28,.18),transparent 70%),
+    var(--bg);
+  color:var(--ink);font-family:Georgia,"Times New Roman",serif;
+  display:flex;flex-direction:column;overflow:hidden;
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);
+  user-select:none;-webkit-user-select:none;
+}
+header{padding:12px 18px 8px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.badge{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:.88;white-space:nowrap}
+.counter{font-size:16px;letter-spacing:.06em;color:var(--gold-hi);white-space:nowrap}
+.icon-btn{background:none;border:1px solid rgba(212,175,55,.45);color:var(--gold);border-radius:50%;width:34px;height:34px;font-size:15px;cursor:pointer;display:grid;place-items:center}
+.icon-btn:focus-visible,.btn:focus-visible,.card:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.bar{height:4px;background:rgba(212,175,55,.18);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--foil);transition:width .4s ease}
+
+main{flex:1;display:grid;place-items:center;perspective:1400px;min-height:0;padding:6px 18px}
+.card{
+  position:relative;width:min(78vw,340px);aspect-ratio:5/7.4;max-height:100%;
+  transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.8,.2,1);cursor:pointer;
+  filter:drop-shadow(0 18px 30px rgba(0,0,0,.7)) drop-shadow(0 0 28px rgba(212,175,55,.18));
+}
+.card.flipped{transform:rotateY(180deg)}
+.card.deal{animation:deal .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes deal{from{opacity:0;transform:translateY(32px) scale(.95)}to{opacity:1;transform:none}}
+.face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+
+.back{background:var(--foil);border:2px solid #5a3d0c;display:grid;place-items:center}
+.back::before{content:"";position:absolute;inset:10px;border:2px solid #3a2606;border-radius:12px}
+.back::after{content:"";position:absolute;inset:18px;border:1px solid rgba(58,38,6,.7);border-radius:8px;
+  background:
+   repeating-linear-gradient(45deg,rgba(58,38,6,.10) 0 1px,transparent 1px 14px),
+   repeating-linear-gradient(-45deg,rgba(58,38,6,.10) 0 1px,transparent 1px 14px)}
+.corner{position:absolute;width:32px;height:32px;border:2px solid #3a2606;z-index:2}
+.corner.tl{top:26px;left:26px;border-right:0;border-bottom:0}
+.corner.tr{top:26px;right:26px;border-left:0;border-bottom:0}
+.corner.bl{bottom:26px;left:26px;border-right:0;border-top:0}
+.corner.br{bottom:26px;right:26px;border-left:0;border-top:0}
+.plaque{position:relative;z-index:3;text-align:center;padding:20px 12px;width:82%;max-width:260px;
+  background:linear-gradient(135deg,#1a1208,#0e0a05);border:2px solid #3a2606;border-radius:14px;
+  box-shadow:inset 0 0 0 4px #bf953f,inset 0 0 0 5px #3a2606,0 3px 10px rgba(0,0,0,.45)}
+.plaque .brand{font-size:clamp(17px,5vw,22px);font-weight:700;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plaque .sub{margin-top:8px;font-size:clamp(9.5px,2.7vw,11px);letter-spacing:.22em;color:#e9d48c;white-space:nowrap}
+.plaque .rule{height:1px;margin:9px auto;width:72%;background:linear-gradient(90deg,transparent,#d4af37,transparent)}
+.plaque .shop{font-size:clamp(7.5px,2.15vw,9px);letter-spacing:.06em;color:#c9a64f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hint{position:absolute;bottom:32px;left:0;right:0;text-align:center;z-index:3;font-size:11px;letter-spacing:.2em;color:#3a2606;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+
+.front{transform:rotateY(180deg);background:var(--face);border:2px solid var(--gold);
+  box-shadow:inset 0 0 0 5px var(--face),inset 0 0 0 6px rgba(212,175,55,.55);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:28px 22px 20px;text-align:center}
+.front::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.14),transparent 60%);pointer-events:none}
+.front .title{font-size:13px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;position:relative}
+.front .title::after{content:"";display:block;width:46px;height:1px;margin:10px auto 0;background:var(--foil)}
+.front .q{flex:1;display:grid;place-items:center;font-size:clamp(18px,5.2vw,24px);line-height:1.38;color:var(--ink);font-weight:600;padding:8px 0;position:relative}
+.front .drink{font-size:13px;color:var(--gold-hi);font-style:italic;margin-bottom:12px;position:relative}
+.front .wm{font-size:12px;letter-spacing:.2em;color:var(--gold);opacity:.82;position:relative;padding-top:10px;border-top:1px solid rgba(212,175,55,.35);width:72%}
+.front .wm-bg{position:absolute;inset:-20%;display:grid;place-items:center;transform:rotate(-24deg);font-size:14px;letter-spacing:.28em;color:rgba(212,175,55,.045);pointer-events:none;line-height:3.2;text-align:center;white-space:pre}
+
+.shine{position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;overflow:hidden;opacity:0}
+.shine::before{content:"";position:absolute;top:-10%;bottom:-10%;width:45%;left:-60%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-12deg)}
+.card.shimmer .shine{opacity:1}
+.card.shimmer .shine::before{animation:sweep .75s ease-out}
+@keyframes sweep{to{left:130%}}
+
+footer{padding:10px 18px 18px;display:flex;gap:12px;justify-content:center}
+.btn{flex:1;max-width:190px;padding:15px 12px;border-radius:12px;font:600 15px Georgia,serif;letter-spacing:.05em;cursor:pointer;border:1px solid var(--gold);transition:opacity .2s,transform .1s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--foil);color:#2a1a04;border-color:#5a3d0c}
+.btn.ghost{background:rgba(212,175,55,.06);color:var(--gold)}
+.btn[hidden]{display:none}
+
+.overlay{position:fixed;inset:0;background:rgba(6,4,8,.94);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;z-index:20}
+.overlay.show{display:flex}
+.overlay h1,.overlay h2{margin:0 0 10px;font-size:clamp(26px,8vw,36px);background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.overlay p{max-width:340px;line-height:1.55;color:#d9cfae;margin:6px 0}
+.overlay .btn{margin-top:22px;max-width:260px;width:100%;flex:none}
+.overlay ol{max-width:340px;text-align:left;color:#d9cfae;line-height:1.55;padding-left:20px}
+.overlay .small{font-size:11px;letter-spacing:.2em;color:var(--gold);margin-top:18px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media (prefers-reduced-motion:reduce){.card,.card.deal,.hint,.bar i{transition:none;animation:none}.card.shimmer .shine::before{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <span class="badge">PaperAndIdeaLab</span>
+    <span class="counter" id="counter">Card 1 / 50</span>
+    <span style="display:flex;gap:8px">
+      <button class="icon-btn" id="rulesBtn" aria-label="How to play">?</button>
+      <button class="icon-btn" id="muteBtn" aria-label="Mute sound" aria-pressed="false">🔊</button>
+    </span>
+  </div>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" id="barWrap"><i id="bar"></i></div>
+</header>
+
+<main>
+  <div class="card" id="card" tabindex="0" role="button" aria-label="Tap to flip card">
+    <div class="face back">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="plaque">
+        <div class="brand">PaperAndIdeaLab</div>
+        <div class="rule"></div>
+        <div class="sub">21+ PARTY EDITION</div>
+        <div class="rule"></div>
+        <div class="shop">ETSY.COM/SHOP/PAPERANDIDEALAB</div>
+      </div>
+      <div class="hint">TAP TO REVEAL</div>
+      <div class="shine"></div>
+    </div>
+    <div class="face front">
+      <div class="wm-bg" aria-hidden="true">PaperAndIdeaLab   PaperAndIdeaLab
+PaperAndIdeaLab   PaperAndIdeaLab
+PaperAndIdeaLab   PaperAndIdeaLab
+PaperAndIdeaLab   PaperAndIdeaLab</div>
+      <div class="title">Truth or Drink</div>
+      <div class="q" id="q"></div>
+      <div class="drink">(No answer? Drink up!)</div>
+      <div class="wm">PaperAndIdeaLab</div>
+      <div class="shine"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <button class="btn ghost" id="shuffleBtn">Shuffle Deck</button>
+  <button class="btn primary" id="flipBtn">Flip Card</button>
+  <button class="btn primary" id="nextBtn" hidden>Next Card</button>
+</footer>
+
+<div class="overlay" id="rules">
+  <h2>How to Play</h2>
+  <ol>
+    <li><b>Take turns.</b> Tap the gold card or Flip Card, then read the question out loud.</li>
+    <li><b>Truth or Drink.</b> Answer honestly, or take a drink!</li>
+    <li><b>Drink amount.</b> Agree on the penalty (a sip, a shot, or finish your drink) before the game starts.</li>
+    <li><b>What's said in the game stays in the game.</b> Keep it fun, open, and spicy!</li>
+    <li><b>Pass the phone</b> to the next player and let the secrets unfold.</li>
+  </ol>
+  <p class="small">21+ ONLY · DRINK RESPONSIBLY</p>
+  <button class="btn primary" id="rulesClose">Let's Play</button>
+</div>
+
+<div class="overlay" id="end">
+  <h1>That's the Deck!</h1>
+  <p>All 50 cards played. Secrets: spilled. Drinks: taken.</p>
+  <p class="small">PAPERANDIDEALAB · ETSY.COM/SHOP/PAPERANDIDEALAB</p>
+  <button class="btn primary" id="again">Shuffle &amp; Play Again</button>
+</div>
+<canvas id="confetti"></canvas>
+
+<script>
+const CARDS = [
+"What is something you’ve wanted to do for a long time, but still haven't?",
+"How many times have you been dumped?",
+"What is the worst thing you’ve ever done to a friend behind their back?",
+"What is the craziest, most unhinged thing you have ever done?",
+"What is the most romantic thing you’ve ever done for someone?",
+"Do you have a birthmark? Where is it and what shape is it?",
+"How many relationships have you been in, and which one left the biggest mark on you?",
+"What is the most embarrassing thing you have ever done to yourself?",
+"If you accidentally found out your friend’s partner was cheating, what would you do?",
+"Out of everyone in this room, who would you most want to kiss?",
+"What is the most unforgettable gift you have ever received?",
+"Choose someone of the opposite sex in this room and compliment them non-stop for 1 minute.",
+"When was the last time you cried your eyes out, and why?",
+"Love or friendship—which one would you choose?",
+"If you had a next life, would you choose to be a man or a woman? Why?",
+"An ex or an old crush you haven't talked to in ages suddenly texts you \"I like you.\" How do you react?",
+"When was the last time you lied, and what was the lie?",
+"What superpower do you wish you had, and what would you use it for?",
+"Who was your most recent chat on your phone with, and what was it about?",
+"Have you ever snooped through your partner’s or crush's phone?",
+"Out of everyone in this room, who would you date if you had to choose?",
+"What were the circumstances of your first kiss?",
+"What was your shortest relationship, and why did it end?",
+"Have you ever had a secret crush? How long did it last?",
+"What is your ideal type of partner?",
+"Do you text your crush first? What's the longest you've held back from messaging them?",
+"Have you ever pretended to be clueless when someone confessed their feelings to you?",
+"What is your biggest regret from all your past relationships?",
+"Have you ever played mind games or said the opposite of what you meant to a partner? What happened?",
+"What do you think is your most attractive trait to others?",
+"What is an absolute dealbreaker for you in a relationship?",
+"Have you ever been confessed to in public? How did it feel?",
+"Have you ever been in an online-only relationship? How long did it last?",
+"Who in this room would you want to be stranded on a deserted island with?",
+"Do you have a past relationship that you look back on and think, \"What a total waste of time\"?",
+"Have you ever fallen for someone over a tiny, random detail? What was it?",
+"Have you ever mistaken pure, intense flirting for genuine love?",
+"Would you ever date someone purely because they treated you well, even if you weren't attracted to them?",
+"Have you ever said something brutally hurtful to a partner during a heated argument?",
+"What is the one relationship question you hate being asked the most?",
+"Have you ever secretly prepared a gift or surprise for a crush and ended up never giving it to them?",
+"What is the single most essential thing required to make a relationship work?",
+"Have you ever been mistaken for a couple with someone you were strictly just friends with?",
+"What is the longest you’ve ever gone ignoring a partner during the silent treatment?",
+"Have you ever completely changed a habit or lifestyle choice just because of someone you liked?",
+"Are you the pursuer or the pursued in relationships?",
+"Have you ever played it cool and pretended not to care about someone you were actually crazy about?",
+"What are the three core traits you look for in your ideal partner?",
+"Have you ever done something wild under the influence and regretted it the next morning?",
+"Have you ever gotten back together with an ex? How did that turn out?"
+];
+
+const $ = id => document.getElementById(id);
+const card=$('card'), q=$('q'), flipBtn=$('flipBtn'), nextBtn=$('nextBtn'), counter=$('counter'), bar=$('bar');
+let deck=[], idx=0, flipped=false, busy=false, muted=false, actx=null;
+
+function ctx(){
+  try{
+    if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+    if(actx && actx.state==='suspended') actx.resume();
+  }catch(e){}
+  return actx;
+}
+function noise(dur,freq,qVal,vol,when=0){
+  try{
+    const a=ctx(); if(!a||muted) return;
+    const n=Math.floor(a.sampleRate*dur), buf=a.createBuffer(1,n,a.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+    const s=a.createBufferSource(); s.buffer=buf;
+    const f=a.createBiquadFilter(); f.type='bandpass'; f.frequency.value=freq; f.Q.value=qVal;
+    const g=a.createGain(); g.gain.value=vol;
+    s.connect(f); f.connect(g); g.connect(a.destination); s.start(a.currentTime+when);
+  }catch(e){}
+}
+function ping(freq,when,vol=.05){
+  try{
+    const a=ctx(); if(!a||muted) return;
+    const o=a.createOscillator(), g=a.createGain(); o.type='sine'; o.frequency.value=freq;
+    const t=a.currentTime+when; g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+.5);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+.5);
+  }catch(e){}
+}
+const sfxFlip=()=>{ noise(.06,2600,1.2,.9); noise(.12,900,.8,.5,.07); ping(1760,.1,.03); };
+const sfxDeal=()=>{ noise(.09,1800,.9,.6); };
+const sfxShuffle=()=>{ for(let i=0;i<7;i++) noise(.05,1200+Math.random()*1800,1,.45,i*.055); };
+const sfxWin=()=>{ [523,659,784,1047].forEach((f,i)=>ping(f,i*.12,.07)); };
+
+function shuffle(arr){
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function render(){
+  counter.textContent='Card '+(idx+1)+' / '+deck.length;
+  const done=idx+(flipped?1:0);
+  bar.style.width=(done/deck.length*100)+'%';
+  $('barWrap').setAttribute('aria-valuenow',done);
+  flipBtn.hidden=flipped;
+  nextBtn.hidden=!flipped;
+  nextBtn.textContent=(idx===deck.length-1)?'Finish Deck':'Next Card';
+}
+function dealCurrent(){
+  flipped=false; card.classList.remove('flipped','shimmer');
+  q.textContent=deck[idx];
+  card.classList.remove('deal'); void card.offsetWidth; card.classList.add('deal');
+  render();
+}
+function newGame(){ deck=shuffle(CARDS); idx=0; $('end').classList.remove('show'); dealCurrent(); }
+
+function flip(){
+  if(flipped||busy) return; busy=true;
+  ctx(); sfxFlip();
+  card.classList.add('shimmer'); card.classList.add('flipped'); flipped=true; render();
+  setTimeout(()=>{busy=false;card.classList.remove('shimmer');},780);
+}
+function next(){
+  if(!flipped||busy) return;
+  if(idx>=deck.length-1){ finish(); return; }
+  busy=true; sfxDeal();
+  card.style.transition='none'; card.classList.remove('flipped');
+  void card.offsetWidth; card.style.transition='';
+  idx++; dealCurrent();
+  setTimeout(()=>busy=false,400);
+}
+function doShuffle(){
+  ctx(); sfxShuffle();
+  deck=shuffle(CARDS); idx=0;
+  card.style.transition='none'; card.classList.remove('flipped'); void card.offsetWidth; card.style.transition='';
+  dealCurrent();
+}
+
+function finish(){
+  flipped=false; render(); sfxWin();
+  $('end').classList.add('show'); confetti();
+}
+function confetti(){
+  const c=$('confetti'), g=c.getContext('2d'); c.width=innerWidth; c.height=innerHeight;
+  const cols=['#bf953f','#fcf6ba','#b38728','#fbf5b7','#aa771c','#fff'];
+  const P=Array.from({length:110},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,w:5+Math.random()*6,h:8+Math.random()*8,vy:2+Math.random()*3.5,vx:-1+Math.random()*2,r:Math.random()*6,vr:-.2+Math.random()*.4,c:cols[Math.floor(Math.random()*cols.length)]}));
+  let t=0;
+  (function loop(){
+    g.clearRect(0,0,c.width,c.height); t++;
+    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h);g.restore();});
+    if(t<260) requestAnimationFrame(loop); else g.clearRect(0,0,c.width,c.height);
+  })();
+}
+
+card.addEventListener('click',flip);
+card.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); flipped?next():flip(); }});
+flipBtn.addEventListener('click',flip);
+nextBtn.addEventListener('click',next);
+$('shuffleBtn').addEventListener('click',doShuffle);
+$('again').addEventListener('click',()=>{ctx();sfxShuffle();newGame();});
+$('muteBtn').addEventListener('click',e=>{
+  muted=!muted; e.currentTarget.textContent=muted?'🔇':'🔊';
+  e.currentTarget.setAttribute('aria-pressed',muted); e.currentTarget.setAttribute('aria-label',muted?'Unmute sound':'Mute sound');
+});
+$('rulesBtn').addEventListener('click',()=>$('rules').classList.add('show'));
+$('rulesClose').addEventListener('click',()=>$('rules').classList.remove('show'));
+
+newGame();
+$('rules').classList.add('show');
+</script>
+</body>
+</html>
