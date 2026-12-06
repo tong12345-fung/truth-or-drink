@@ -27,22 +27,26 @@ header{padding:12px 18px 8px;display:flex;flex-direction:column;gap:8px}
 .badge{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:.88;white-space:nowrap}
 .counter{font-size:16px;letter-spacing:.06em;color:var(--gold-hi);white-space:nowrap}
 .icon-btn{background:none;border:1px solid rgba(212,175,55,.45);color:var(--gold);border-radius:50%;width:34px;height:34px;font-size:15px;cursor:pointer;display:grid;place-items:center}
-.icon-btn:focus-visible,.btn:focus-visible,.card:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 .bar{height:4px;background:rgba(212,175,55,.18);border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--foil);transition:width .4s ease}
 
-main{flex:1;display:grid;place-items:center;perspective:1400px;min-height:0;padding:6px 18px}
+main{flex:1;display:grid;place-items:center;min-height:0;padding:6px 18px}
 .card{
-  position:relative;width:min(78vw,340px);aspect-ratio:5/7.4;max-height:100%;
-  transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.8,.2,1);cursor:pointer;
-  filter:drop-shadow(0 18px 30px rgba(0,0,0,.7)) drop-shadow(0 0 28px rgba(212,175,55,.18));
+  position:relative;width:min(78vw,340px);aspect-ratio:5/7.4;max-height:100%;cursor:pointer;
+  box-shadow:0 18px 34px rgba(0,0,0,.75),0 0 28px rgba(212,175,55,.18);
+  border-radius:18px;
 }
-.card.flipped{transform:rotateY(180deg)}
-.card.deal{animation:deal .45s cubic-bezier(.2,.9,.3,1)}
-@keyframes deal{from{opacity:0;transform:translateY(32px) scale(.95)}to{opacity:1;transform:none}}
-.face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.card.deal{animation:deal .4s cubic-bezier(.2,.9,.3,1)}
+.card.pop{animation:pop .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes deal{from{opacity:0;transform:translateY(28px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scaleX(.88);opacity:.7}100%{transform:scaleX(1);opacity:1}}
 
+.face{position:absolute;inset:0;border-radius:18px;overflow:hidden}
+
+/* 預設顯示牌背，翻開後徹底隱藏牌背 */
 .back{background:var(--foil);border:2px solid #5a3d0c;display:grid;place-items:center}
+.card.flipped .back{display:none}
+
 .back::before{content:"";position:absolute;inset:10px;border:2px solid #3a2606;border-radius:12px}
 .back::after{content:"";position:absolute;inset:18px;border:1px solid rgba(58,38,6,.7);border-radius:8px;
   background:
@@ -64,9 +68,12 @@ main{flex:1;display:grid;place-items:center;perspective:1400px;min-height:0;padd
 .hint{position:absolute;bottom:32px;left:0;right:0;text-align:center;z-index:3;font-size:11px;letter-spacing:.2em;color:#3a2606;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.4}}
 
-.front{transform:rotateY(180deg);background:var(--face);border:2px solid var(--gold);
+/* 預設隱藏正面，翻開後直接顯示正面金句 */
+.front{display:none;background:var(--face);border:2px solid var(--gold);
   box-shadow:inset 0 0 0 5px var(--face),inset 0 0 0 6px rgba(212,175,55,.55);
-  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:28px 22px 20px;text-align:center}
+  flex-direction:column;align-items:center;justify-content:space-between;padding:28px 22px 20px;text-align:center}
+.card.flipped .front{display:flex}
+
 .front::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.14),transparent 60%);pointer-events:none}
 .front .title{font-size:13px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;position:relative}
 .front .title::after{content:"";display:block;width:46px;height:1px;margin:10px auto 0;background:var(--foil)}
@@ -79,7 +86,7 @@ main{flex:1;display:grid;place-items:center;perspective:1400px;min-height:0;padd
 .shine::before{content:"";position:absolute;top:-10%;bottom:-10%;width:45%;left:-60%;
   background:linear-gradient(105deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-12deg)}
 .card.shimmer .shine{opacity:1}
-.card.shimmer .shine::before{animation:sweep .75s ease-out}
+.card.shimmer .shine::before{animation:sweep .7s ease-out}
 @keyframes sweep{to{left:130%}}
 
 footer{padding:10px 18px 18px;display:flex;gap:12px;justify-content:center}
@@ -97,7 +104,6 @@ footer{padding:10px 18px 18px;display:flex;gap:12px;justify-content:center}
 .overlay ol{max-width:340px;text-align:left;color:#d9cfae;line-height:1.55;padding-left:20px}
 .overlay .small{font-size:11px;letter-spacing:.2em;color:var(--gold);margin-top:18px}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
-@media (prefers-reduced-motion:reduce){.card,.card.deal,.hint,.bar i{transition:none;animation:none}.card.shimmer .shine::before{animation:none}}
 </style>
 </head>
 <body>
@@ -224,7 +230,7 @@ const CARDS = [
 
 const $ = id => document.getElementById(id);
 const card=$('card'), q=$('q'), flipBtn=$('flipBtn'), nextBtn=$('nextBtn'), counter=$('counter'), bar=$('bar');
-let deck=[], idx=0, flipped=false, busy=false, muted=false, actx=null;
+let deck=[], idx=0, flipped=false, muted=false, actx=null;
 
 function ctx(){
   try{
@@ -275,7 +281,8 @@ function render(){
   nextBtn.textContent=(idx===deck.length-1)?'Finish Deck':'Next Card';
 }
 function dealCurrent(){
-  flipped=false; card.classList.remove('flipped','shimmer');
+  flipped=false;
+  card.classList.remove('flipped','shimmer','pop');
   q.textContent=deck[idx];
   card.classList.remove('deal'); void card.offsetWidth; card.classList.add('deal');
   render();
@@ -283,24 +290,24 @@ function dealCurrent(){
 function newGame(){ deck=shuffle(CARDS); idx=0; $('end').classList.remove('show'); dealCurrent(); }
 
 function flip(){
-  if(flipped||busy) return; busy=true;
+  if(flipped) return;
   ctx(); sfxFlip();
-  card.classList.add('shimmer'); card.classList.add('flipped'); flipped=true; render();
-  setTimeout(()=>{busy=false;card.classList.remove('shimmer');},780);
+  flipped=true;
+  card.classList.add('flipped','shimmer');
+  card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+  render();
+  setTimeout(()=>card.classList.remove('shimmer'),720);
 }
 function next(){
-  if(!flipped||busy) return;
+  if(!flipped) return;
   if(idx>=deck.length-1){ finish(); return; }
-  busy=true; sfxDeal();
-  card.style.transition='none'; card.classList.remove('flipped');
-  void card.offsetWidth; card.style.transition='';
-  idx++; dealCurrent();
-  setTimeout(()=>busy=false,400);
+  sfxDeal();
+  idx++;
+  dealCurrent();
 }
 function doShuffle(){
   ctx(); sfxShuffle();
   deck=shuffle(CARDS); idx=0;
-  card.style.transition='none'; card.classList.remove('flipped'); void card.offsetWidth; card.style.transition='';
   dealCurrent();
 }
 
@@ -320,8 +327,7 @@ function confetti(){
   })();
 }
 
-card.addEventListener('click',flip);
-card.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); flipped?next():flip(); }});
+card.addEventListener('click',()=>{ flipped?next():flip(); });
 flipBtn.addEventListener('click',flip);
 nextBtn.addEventListener('click',next);
 $('shuffleBtn').addEventListener('click',doShuffle);
